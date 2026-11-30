@@ -6,6 +6,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { Env, validateEnv } from './config/env.validation';
 import { AuthModule } from './modules/auth/auth.module';
+import { ChatModule } from './modules/chat/chat.module';
+import { LlmModule } from './modules/llm/llm.module';
 import { UsersModule } from './modules/users/users.module';
 
 @Module({
@@ -32,7 +34,9 @@ import { UsersModule } from './modules/users/users.module';
 
     UsersModule,
     AuthModule,
-
+    LlmModule,
+    ChatModule,
+    
   ],
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },
